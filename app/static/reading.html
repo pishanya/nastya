@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Вытяните одну случайную карту Тарошек.">
+  <title>Гадание — Тарошки</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/reading.js" defer></script>
+</head>
+<body class="reading-page">
+  <header class="utility-nav" aria-label="Основная навигация">
+    <a href="/">← На главную</a>
+    <a href="/library">Библиотека</a>
+  </header>
+  <main class="reading-shell">
+    <section class="reading-copy" aria-labelledby="reading-title">
+      <p class="eyebrow">Одна карта</p>
+      <h1 id="reading-title">Что напоет<br>птичка?</h1>
+      <p>Сформулируйте вопрос и вытяните карту. Отнеситесь к ней как к подсказке, а не как к указанию к действию.</p>
+      <button id="draw-card" class="primary-button" type="button">Вытянуть карту</button>
+      <p id="reading-error" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section class="reading-result" aria-label="Результат гадания">
+      <div id="reading-card" class="reading-card" aria-hidden="true">
+        <div class="reading-card-inner">
+          <div class="reading-card-face card-back"></div>
+          <div id="reading-card-front" class="reading-card-face card-front"></div>
+        </div>
+      </div>
+      <div id="reading-live" class="reading-live" aria-live="polite" aria-atomic="true">
+        <p class="reading-prompt">Карта пока не выбрана</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

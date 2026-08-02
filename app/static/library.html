@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Библиотека 38 карт колоды Тарошки.">
+  <title>Библиотека — Тарошки</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/library.js" defer></script>
+</head>
+<body id="top" class="library-page">
+  <a class="skip-link" href="#major-arcana">К списку карт</a>
+  <header class="utility-nav" aria-label="Основная навигация">
+    <a href="/">На главную</a>
+    <a href="/reading">Гадать</a>
+  </header>
+  <main class="library-shell">
+    <section class="library-intro" aria-labelledby="library-title">
+      <div class="intro-copy">
+        <h1 id="library-title">Библиотека</h1>
+        <p>За основу взята классическая колода Уэйта<br>со старшими и младшими арканами.</p>
+        <p>Учтите, что карты прошли через художественную интерпретацию и их значения могут отличаться от привычных!</p>
+      </div>
+      <div class="deck-stack" aria-label="Навигация по библиотеке">
+        <img class="deck-art deck-back-card" src="/media/ui/library-deck/back-card.png" alt="" aria-hidden="true">
+        <img class="deck-art deck-middle-card" src="/media/ui/library-deck/middle-card.png" alt="" aria-hidden="true">
+        <img class="deck-art deck-front-card" src="/media/ui/library-deck/front-card.png" alt="" aria-hidden="true">
+        <img class="deck-art deck-illustration" src="/media/ui/library-deck/illustration.png" alt="" aria-hidden="true">
+
+        <button class="deck-control deck-control-major" type="button" data-scroll-to="major-arcana">
+          <span class="visually-hidden">Старшие арканы</span>
+          <img src="/media/ui/library-deck/major-button.png" alt="" aria-hidden="true">
+          <img class="deck-control-label" src="/media/ui/library-deck/major-label.png" alt="" aria-hidden="true">
+        </button>
+        <button class="deck-control deck-control-court" type="button" data-scroll-to="court-arcana">
+          <span class="visually-hidden">Придворные арканы</span>
+          <img src="/media/ui/library-deck/court-button.png" alt="" aria-hidden="true">
+          <img class="deck-control-label" src="/media/ui/library-deck/court-label.png" alt="" aria-hidden="true">
+        </button>
+
+        <span class="deck-work" aria-hidden="true">
+          <img class="deck-work-letter" src="/media/ui/library-deck/work-letter.png" alt="">
+          <img class="deck-work-text" src="/media/ui/library-deck/work-text.png" alt="">
+          <img class="deck-work-arrow" src="/media/ui/library-deck/work-arrow.png" alt="">
+        </span>
+        <span class="deck-minor" aria-label="Младшие арканы — в работе">
+          <span class="visually-hidden">Младшие арканы — в работе</span>
+          <img src="/media/ui/library-deck/minor-ribbon.png" alt="" aria-hidden="true">
+          <img class="deck-minor-label" src="/media/ui/library-deck/minor-label.png" alt="" aria-hidden="true">
+        </span>
+      </div>
+    </section>
+
+    <section id="major-arcana" class="arcana-section" aria-labelledby="major-title">
+      <h2 id="major-title">Старшие арканы</h2>
+      <div id="major-grid" class="card-grid major-grid" aria-live="polite" aria-busy="true"></div>
+    </section>
+
+    <section id="court-arcana" class="arcana-section" aria-labelledby="court-title">
+      <h2 id="court-title">Придворные арканы</h2>
+      <div id="court-primary" class="card-grid court-primary" aria-live="polite" aria-busy="true"></div>
+      <div id="court-grid" class="card-grid court-grid" aria-live="polite" aria-busy="true"></div>
+    </section>
+
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+    <p id="library-error" class="error-message" role="alert" hidden></p>
+    <noscript><p class="error-message">Для загрузки библиотеки включите JavaScript.</p></noscript>
+  </main>
+
+  <dialog id="card-dialog" class="card-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <button id="dialog-close" class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
+      <div id="dialog-visual" class="dialog-visual"></div>
+      <div class="dialog-copy">
+        <p id="dialog-category" class="eyebrow"></p>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

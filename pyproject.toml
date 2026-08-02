@@ -1,0 +1,46 @@
+[project]
+name = "tarot-site"
+version = "0.1.0"
+description = "A small asynchronous FastAPI website for exploring tarot cards and drawing one random card."
+authors = [
+    { name = "Mikhail" },
+]
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = ["fastapi (>=0.141.1,<0.142.0)", "uvicorn[standard] (>=0.52.0,<0.53.0)", "pydantic-settings (>=2.14.2,<3.0.0)", "aiofiles (>=25.1.0,<26.0.0)"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.1.1,<10.0.0)",
+    "pytest-asyncio (>=1.4.0,<2.0.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "pillow (>=11.3.0,<13.0.0)",
+    "ruff (>=0.16.1,<0.17.0)",
+    "mypy (>=2.3.0,<3.0.0)",
+    "types-aiofiles (>=25.1.0.20251011,<26.0.0)"
+]
